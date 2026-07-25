@@ -1,0 +1,38 @@
+name: Dispatch queue alerts
+
+# Ambient layer for the Dispatch Queue (../../README.md): posts to a chat
+# webhook when a dispatch-labeled issue opens, closes, or reopens. No-ops
+# cleanly if the secret isn't set — safe to enable before you've wired chat.
+
+on:
+  issues:
+    types: [opened, closed, reopened]
+
+permissions: {}
+
+jobs:
+  alert:
+    if: contains(github.event.issue.labels.*.name, 'dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Post to chat webhook
+        env:
+          WEBHOOK: ${{ secrets.DISPATCH_ALERT_WEBHOOK_URL }}
+          ACTION: ${{ github.event.action }}
+          NUMBER: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+          URL: ${{ github.event.issue.html_url }}
+          REASON: ${{ github.event.issue.state_reason }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then
+            echo "DISPATCH_ALERT_WEBHOOK_URL not set — skipping"
+            exit 0
+          fi
+          case "$ACTION" in
+            opened)   EMOJI="📥" ;;
+            reopened) EMOJI="🔄" ;;
+            closed)   if [ "$REASON" = "not_planned" ]; then EMOJI="🅿️"; ACTION="parked"; else EMOJI="✅"; ACTION="done"; fi ;;
+          esac
+          jq -n --arg text "$EMOJI Dispatch $ACTION: <$URL|#$NUMBER $TITLE>" '{text: $text}' \
+            | curl -sS -X POST -H 'Content-Type: application/json' -d @- "$WEBHOOK"

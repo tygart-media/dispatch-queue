@@ -1,0 +1,23 @@
+{
+  "comment": "Dispatch Queue label manifest — sync with sync-labels.mjs. Renames: add the new entry, keep the old one until synced, then delete it here (the script never deletes on GitHub).",
+  "labels": [
+    { "name": "dispatch", "color": "1d76db", "description": "Dispatch Queue item — machine fields in the fenced 'yaml dispatch' block" },
+
+    { "name": "status:inbox", "color": "ededed", "description": "Filed, not yet triaged" },
+    { "name": "status:ready", "color": "c2e0c6", "description": "Triaged, ready to be claimed" },
+    { "name": "status:in-flight", "color": "fbca04", "description": "Claimed and being worked" },
+    { "name": "status:blocked", "color": "d93f0b", "description": "Blocked — see latest receipt comment for exactly what is needed" },
+    { "name": "status:parked", "color": "bfd4f2", "description": "Parked (closed not_planned) — revisit deliberately, never delete" },
+
+    { "name": "priority:now", "color": "b60205", "description": "NOW — top of the board" },
+    { "name": "priority:next", "color": "d4c5f9", "description": "Next up after NOW clears" },
+    { "name": "priority:later", "color": "e6e6e6", "description": "Backlog" },
+
+    { "name": "gate:needs-approval", "color": "e99695", "description": "Held for approval — do not execute" },
+    { "name": "gate:approved", "color": "0e8a16", "description": "Approved — clear to execute" },
+
+    { "name": "type:task", "color": "0052cc", "description": "One-shot piece of work" },
+    { "name": "type:routine", "color": "5319e7", "description": "Recurring / scheduled work" },
+    { "name": "type:work-order", "color": "006b75", "description": "Multi-step order with its own spec" }
+  ]
+}
