@@ -1,0 +1,1 @@
+Temporary test file created by Grok on 2026-08-05 to verify write access. Safe to delete.
